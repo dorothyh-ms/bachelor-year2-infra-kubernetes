@@ -11,13 +11,22 @@ spec:
       labels:
         app: client
     spec:
+      volumes:
+      - name: "env"
+        configMap:
+          name: "env"
       containers:
       - name: client
         image: doratheexpl0rer/vite_client:latest
+        volumeMounts:
+        - name: "env"
+          mountPath: "/usr/app/.env"
+          subPath: ".env"
         command: ["/bin/bash", "-c"]
         args:
         - |
           cd /usr/app
+          cat .env
           npm run build
           rm -r /var/www/html/*
           cp -a /usr/app/dist/. /var/www/html
@@ -25,4 +34,5 @@ spec:
         ports:
         - name: http
           containerPort: 80
+
 

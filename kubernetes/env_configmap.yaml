@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: env
+data:
+  .env: |
+    VITE_API_URL=http://192.168.49.2:31354
