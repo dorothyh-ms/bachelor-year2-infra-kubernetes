@@ -6,18 +6,23 @@ spec:
   selector:
     matchLabels:
       app: client
-      tier: frontend
   template:
     metadata:
       labels:
         app: client
-        tier: frontend
     spec:
       containers:
       - name: client
         image: doratheexpl0rer/vite_client:latest
+        command: ["/bin/bash", "-c"]
+        args:
+        - |
+          cd /usr/app
+          npm run build
+          rm -r /var/www/html/*
+          cp -a /usr/app/dist/. /var/www/html
+          /usr/sbin/apache2ctl -D FOREGROUND
         ports:
         - name: http
           containerPort: 80
-      
-    
+

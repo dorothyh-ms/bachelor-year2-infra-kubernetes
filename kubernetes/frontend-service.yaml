@@ -3,12 +3,10 @@ kind: Service
 metadata:
   name: client
 spec:
+  type: NodePort
   selector:
     app: client
-    tier: frontend
-  type: NodePort
   ports:
     - protocol: TCP
       port: 80
       targetPort: 80
-      nodePort: 31000

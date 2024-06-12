@@ -7,7 +7,7 @@ function App() {
 	const fetchData = async () => {
 		setIsLoading(true);
 		try {
-			const response = await fetch("/api/");
+			const response = await fetch(import.meta.env.VITE_API_URL);
 			const responseData = await response.json();
 			setData(responseData);
 		} catch (error) {

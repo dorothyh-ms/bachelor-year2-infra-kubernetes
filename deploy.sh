@@ -15,17 +15,32 @@ then
     exit 1
 fi
 
-if ! command -v minikube &> /dev/null
-then
-    echo "Please install minikube to run this script"
-    exit 1
-fi
+minikube start 
 
-
-
-#minikube start
 cd kubernetes
+
+# Create deployment
+echo "Creating API deployment..."
 kubectl apply -f backend.yaml
+
+# Create service
+
+echo "Creating API service..."
 kubectl apply -f backend-service.yaml
-url=`minikube service api --url`
-xdg-open $url
+
+backend_ip=`minikube service api --url`
+
+
+echo "opening backend"
+xdg-open ${backend_ip}
+
+
+echo "Creating client deployment..."
+kubectl apply -f frontend.yaml
+
+# Create service
+
+echo "Creating client service..."
+kubectl apply -f frontend-service.yaml
+
+
