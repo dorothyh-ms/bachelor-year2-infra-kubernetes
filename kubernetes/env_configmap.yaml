@@ -4,4 +4,4 @@ metadata:
   name: env
 data:
   .env: |
-    VITE_API_URL=http://192.168.49.2:31354
+    VITE_API_URL=http://192.168.49.2:31433

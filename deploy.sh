@@ -15,6 +15,12 @@ then
     exit 1
 fi
 
+echo "Restarting Minikube:"
+echo "Stopping Minikube..."
+minikube stop
+
+
+echo "Starting Minikube..."
 minikube start 
 
 cd kubernetes
@@ -28,19 +34,34 @@ kubectl apply -f backend.yaml
 echo "Creating API service..."
 kubectl apply -f backend-service.yaml
 
-backend_ip=`minikube service api --url`
+api_ip=`minikube service api --url`
 
+cat << EOF > env_configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: env
+data:
+  .env: |
+    VITE_API_URL=${api_ip}
+EOF
 
-echo "opening backend"
-xdg-open ${backend_ip}
-
+echo "Creating configmap..."
+kubectl apply -f env_configmap.yaml
 
 echo "Creating client deployment..."
 kubectl apply -f frontend.yaml
+
+
 
 # Create service
 
 echo "Creating client service..."
 kubectl apply -f frontend-service.yaml
+
+client_ip=`minikube service client --url`
+
+echo "opening client"
+xdg-open ${client_ip}
 
 
