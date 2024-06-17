@@ -15,7 +15,27 @@ then
     exit 1
 fi
 
-error_log=~/final_project/error_log
+# Initialize variables with default values
+name="Dora"
+
+# Set options for the getopt command
+options=$(getopt -o "nag" -l "name:,age:,gender:" -- "$@")
+if [ $? -ne 0 ]; then
+    echo "Invalid arguments."
+    exit 1
+fi
+eval set -- "$options"
+
+# Read the named argument values
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --name) name="$2"; shift;;
+        --) shift;;
+    esac
+    shift
+done
+echo "$name"
+error_log=./error_log
 
 echo "Restarting Minikube:"
 echo "Stopping Minikube..."
@@ -38,7 +58,6 @@ kubectl apply -f backend.yaml >/dev/null 2>>$error_log
 echo "Creating API service..."
 kubectl apply -f backend-service.yaml >/dev/null 2>>$error_log
 
-api_ip=`minikube service api --url`
 
 cat << EOF > env_configmap.yaml
 apiVersion: v1
@@ -47,7 +66,7 @@ metadata:
   name: env
 data:
   .env: |
-    VITE_API_URL=${api_ip}
+    VITE_NAME=${name}
 EOF
 
 echo "Creating configmap..."
@@ -60,7 +79,7 @@ kubectl apply -f frontend.yaml >/dev/null 2>>$error_log
 
 
 echo "Creating TLS cert and private key..."
-openssl req -x509 -newkey rsa:4096 -sha256 -nodes -keyout infra3.key -out infra3.crt -days 365 -subj "/C=BE/ST=Antwerp/L=Antwerp/O=Infra 3 ACS /OU=INFRA3/CN=" >/dev/null 2>$error_log
+openssl req -x509 -newkey rsa:4096 -sha256 -nodes -keyout infra3.key -out infra3.crt -days 365 -subj "/C=BE/ST=Antwerp/L=Antwerp/O=Infra 3 ACS /OU=INFRA3/CN=" >/dev/null 2>>$error_log
 
 kubectl create secret tls infra3-tls --cert=infra3.crt --key=infra3.key >/dev/null 2>>$error_log
 

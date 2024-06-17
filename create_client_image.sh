@@ -1,6 +1,6 @@
 cd client
 
-repository=$1
+repository=doratheexpl0rer
 
 docker build -t vite_client .
 docker tag vite_client:latest $repository/vite_client:latest
