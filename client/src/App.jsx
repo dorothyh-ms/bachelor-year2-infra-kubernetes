@@ -7,7 +7,7 @@ function App() {
 	const fetchData = async () => {
 		setIsLoading(true);
 		try {
-			const response = await fetch(import.meta.env.VITE_API_URL);
+			const response = await fetch("https://api.infra3");
 			const responseData = await response.json();
 			setData(responseData);
 		} catch (error) {
