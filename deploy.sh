@@ -92,6 +92,7 @@ cd kubernetes
 
 # Create deployment
 echo "Creating API deployment..."
+kubectl delete deployment api >/dev/null 2>>$error_log
 kubectl apply -f backend.yaml >/dev/null 2>>$error_log
 
 # Create service
@@ -120,6 +121,7 @@ kubectl apply -f env_configmap.yaml >/dev/null 2>>$error_log
 
 
 echo "Creating client deployment..."
+kubectl delete deployment client >/dev/null 2>>$error_log
 kubectl apply -f frontend.yaml >/dev/null 2>>$error_log
 
 
