@@ -57,7 +57,7 @@ function App() {
       </div>
 
 
-      <div className='flex flex-col h-full gap-8 xl:w-1/2 w-3/4 mx-auto mt-16'>
+      <div className='flex flex-col h-full gap-8 xl:w-1/2 w-3/4 mx-auto mt-12'>
 
 
         <h1 className='ml-4 text-xl'>ACS 2 Instructors List</h1>
@@ -124,19 +124,21 @@ function App() {
             onClick={async () => {
               setSubmitLoading(true)
               try {
+              	const newInstructor = {
+                    firstName: firstNameRef.current.value,
+                    lastName: lastNameRef.current.value,
+                    subject: subjectRef.current.value
+                  }
                 const postResponse = await fetch("https://api.infra3/instructors", {
 
                   method: "POST", 
                   headers: {
                     "Content-Type": "application/json",
                   },
-                  body: JSON.stringify({
-                    firstName: firstNameRef.current.value,
-                    lastName: lastNameRef.current.value,
-                    subject: subjectRef.current.value
-                  }),
+                  body: JSON.stringify(newInstructor),
                 }
                 )
+                setInstructors((prev) => [...prev, newInstructor])
 
               } catch (error) {
                 console.error(error)
