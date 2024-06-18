@@ -10,6 +10,8 @@
 #	> ./deploy.sh --name="Dora"
 #------------------------------------------------------------------------------
 
+
+
 # Help message
 if [ "$1" = "--help" ]; then
 	echo "
@@ -25,6 +27,11 @@ if [ "$1" = "--help" ]; then
 	> ./deploy.sh --name=\"Dora\"
 	"
 	exit 0
+fi
+
+if [ `id -u` -eq 0 ]; then 
+echo "ERROR: Script may not be run as root">&2
+  exit
 fi
 
 # Check dependencies
