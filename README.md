@@ -1,9 +1,9 @@
-# High-Level project view
+# High-level project view
 
 This project contains the following folders: 
 - `client`: contains files necessary to build and push an image for a container running a browser application
 - `express_api`: contains files necessary to build and push an image for a container running a simple Express.js API
-- `kubernetes`: contains yaml files defining the necessary objects to create 2 Minikube deployments, a corresponding service for each deployment and an ingress mapping domains to the services
+- `kubernetes`: contains yaml files defining the necessary objects to create 2 Minikube deployments, a corresponding service for each deployment, and an ingress mapping domains to the services
 
 Running the `deploy.sh` script creates the two Minikube deployments and configures local access to them over HTTPS. The script opens a browser application that calls the API service over HTTPS and displays data from the API service. 
 
